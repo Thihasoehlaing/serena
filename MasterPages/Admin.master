@@ -1,0 +1,83 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Admin.master.cs" Inherits="serena.AdminMaster" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <title>
+    <asp:ContentPlaceHolder ID="TitleContent" runat="server"></asp:ContentPlaceHolder>
+  </title>
+
+  <!-- CSS (CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css" />
+  
+
+  <asp:ContentPlaceHolder ID="HeadContent" runat="server"></asp:ContentPlaceHolder>
+</head>
+<body>
+  <form runat="server">
+    <!-- Top bar -->
+    <nav class="navbar navbar-dark bg-dark">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="~/Admin/Dashboard.aspx" runat="server">
+          <i class="fa-solid fa-gauge-high me-2"></i> Serena
+        </a>
+        <div class="d-flex align-items-center gap-3">
+          <span class="text-light small">Signed in as: <asp:Literal ID="litDisplayName" runat="server" /></span>
+
+          <asp:LinkButton ID="btnLogout" runat="server" CssClass="btn btn-sm btn-outline-light" OnClick="btnLogout_Click">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+          </asp:LinkButton>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Sidebar -->
+        <aside class="col-md-3 col-lg-2 d-md-block bg-light border-end min-vh-100">
+          <div class="list-group list-group-flush list-group-item-dark py-3">
+            <a id="navDashboard" runat="server" href="~/Admin/Dashboard.aspx" class="list-group-item list-group-item-action">
+              <i class="fa-solid fa-chart-simple me-2"></i> Dashboard
+            </a>
+            <a id="navCategories" runat="server" href="~/Admin/Categories.aspx" class="list-group-item list-group-item-action">
+              <i class="fa-solid fa-tags me-2"></i> Categories
+            </a>
+            <a id="navProducts" runat="server" href="~/Admin/Products.aspx" class="list-group-item list-group-item-action">
+              <i class="fa-solid fa-box me-2"></i> Products
+            </a>
+            <a id="navOrders" runat="server" href="~/Admin/Orders.aspx" class="list-group-item list-group-item-action">
+              <i class="fa-solid fa-receipt me-2"></i> Orders
+            </a>
+            <a id="navPaymentMethods" runat="server" href="~/Admin/PaymentMethods.aspx" class="list-group-item list-group-item-action">
+              <i class="fa-solid fa-credit-card me-2"></i> Payment Methods
+            </a>
+            <a id="navFeedbacks" runat="server" href="~/Admin/Feedbacks.aspx" class="list-group-item list-group-item-action">
+              <i class="fa-regular fa-comments me-2"></i> Feedbacks
+            </a>
+            <a id="navMembers" runat="server" href="~/Admin/Members.aspx" class="list-group-item list-group-item-action">
+              <i class="fa-solid fa-users me-2"></i> Members
+            </a>
+            <a id="navReports" runat="server" href="~/Admin/Reports.aspx" class="list-group-item list-group-item-action">
+              <i class="fa-solid fa-chart-column me-2"></i> Reports
+            </a>
+            <a id="navProfile" runat="server" href="~/Admin/Profile.aspx" class="list-group-item list-group-item-action">
+              <i class="fa-solid fa-user me-2"></i> Profile
+            </a>
+          </div>
+        </aside>
+
+        <!-- Main content -->
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-4 py-4">
+          <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
+        </main>
+      </div>
+    </div>
+  </form>
+
+  <!-- JS (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
